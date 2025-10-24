@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All-American Eats</title>
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffffff, #f1f1f1);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #b22222, #002868);
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      margin-top: 5px;
+      opacity: 0.9;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 25px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #f8f9fa;
+      color: #b22222;
+    }
+
+    /* Section Styling */
+    .section {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn 0.4s ease-in;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 25px;
+      color: #002868;
+      border-bottom: 3px solid #b22222;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* Food Grid */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .food-card {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .food-card:hover {
+      transform: translateY(-6px);
+      border-color: #b22222;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .food-card h3 {
+      margin-top: 0;
+      color: #b22222;
+      font-size: 1.3rem;
+    }
+
+    .tags {
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 12px;
+      padding: 4px 10px;
+      font-size: 12px;
+      margin: 3px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .tag.vegan { background-color: #2ecc71; }
+    .tag.vegetarian { background-color: #28a745; }
+    .tag.glutenfree { background-color: #ffb703; }
+    .tag.dairyfree { background-color: #3a86ff; }
+
+    /* Footer */
+    footer {
+      background-color: #002868;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>🇺🇸 All-American Eats</h1>
+    <p>Serving classic American comfort food — with something for everyone!</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" onclick="showSection('appetizers')">Appetizers</a>
+    <a href="#" onclick="showSection('entrees')">Entrees</a>
+    <a href="#" onclick="showSection('desserts')">Desserts</a>
+  </nav>
+
+  <!-- Appetizers Section -->
+  <div id="appetizers" class="section active">
+    <h2>Appetizers</h2>
+    <div class="food-grid">
+      <div class="food-card">
+        <h3>Buffalo Wings</h3>
+        <p>Spicy, crispy wings tossed in classic hot sauce — served with ranch dip.</p>
+        <div class="tags">
+          <span class="tag glutenfree">Gluten-Free</span>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <h3>Loaded Nachos</h3>
+        <p>Tortilla chips topped with cheese, jalapeños, and seasoned beef or beans.</p>
+        <div class="tags">
+          <span class="tag vegetarian">Vegetarian</span>
+          <span class="tag glutenfree">Gluten-Free</span>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <h3>Garden Veggie Platter</h3>
+        <p>Fresh-cut carrots, cucumbers, and celery served with vegan ranch dip.</p>
+        <div class="tags">
+          <span class="tag vegan">Vegan</span>
+          <span class="tag glutenfree">Gluten-Free</span>
+          <span class="tag dairyfree">Dairy-Free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Entrees Section -->
+  <div id="entrees" class="section">
+    <h2>Entrees</h2>
+    <div class="food-grid">
+      <div class="food-card">
+        <h3>Classic Cheeseburger</h3>
+        <p>Juicy beef patty with melted cheddar, lettuce, tomato, and pickles.</p>
+        <div class="tags">
+          <span class="tag">Contains Dairy</span>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <h3>Southern BBQ Ribs</h3>
+        <p>Slow-cooked ribs glazed with smoky barbecue sauce, tender and flavorful.</p>
+        <div class="tags">
+          <span class="tag glutenfree">Gluten-Free</span>
+          <span class="tag dairyfree">Dairy-Free</span>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <h3>Vegan Mushroom Burger</h3>
+        <p>Grilled portobello mushroom topped with avocado and arugula on a wheat bun.</p>
+        <div class="tags">
+          <span class="tag vegan">Vegan</span>
+          <span class="tag dairyfree">Dairy-Free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desserts Section -->
+  <div id="desserts" class="section">
+    <h2>Desserts</h2>
+    <div class="food-grid">
+      <div class="food-card">
+        <h3>Apple Pie</h3>
+        <p>Warm spiced apples in a flaky crust — a true American classic.</p>
+        <div class="tags">
+          <span class="tag vegetarian">Vegetarian</span>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <h3>Chocolate Brownie Sundae</h3>
+        <p>Rich brownie topped with vanilla ice cream and chocolate drizzle.</p>
+        <div class="tags">
+          <span class="tag vegetarian">Vegetarian</span>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <h3>Dairy-Free Vanilla Ice Cream</h3>
+        <p>Deliciously smooth and creamy ice cream made with almond milk.</p>
+        <div class="tags">
+          <span class="tag vegan">Vegan</span>
+          <span class="tag glutenfree">Gluten-Free</span>
+          <span class="tag dairyfree">Dairy-Free</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>All-American Eats</strong> | 123 Liberty Ave, New York, NY</p>
+    <p>Open Daily: <strong>11:00 AM – 10:00 PM</strong></p>
+    <p>© 2025 All-American Eats. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Switch between sections
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
+
